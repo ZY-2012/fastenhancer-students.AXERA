@@ -38,11 +38,10 @@ For those who are interested in model conversion, you can try to export axmodel 
 <a id="platform"></a>
 ## 支持平台
 
-AX650N
-
-- M4N-Dock（爱芯派 Pro）
-- AI Pyramid
-- M.2 Accelerator Card
+- **AX650N/AX8850**
+  - [M4N-Dock(爱芯派Pro)](https://wiki.sipeed.com/hardware/zh/maixIV/m4ndock/m4ndock.html)
+  - [AI Pyramid](https://docs.m5stack.com/zh_CN/ai_hardware/AI_Pyramid-Pro)
+  - [M.2 Accelerator card](https://docs.m5stack.com/en/ai_hardware/LLM-8850_Card)
 
 <a id="deploy"></a>
 ## 上板部署
