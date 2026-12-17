@@ -1,0 +1,4 @@
+FastEnhancer AX650N deployment package.
+Upstream model weights: fastenhancer-students by nglmercer (MIT), based on FastEnhancer (MIT, AHN Sung Hwan).
+Distillation reference: Inworld Voice Isolator (Apache-2.0).
+Conversion/deployment code in this package: MIT.
