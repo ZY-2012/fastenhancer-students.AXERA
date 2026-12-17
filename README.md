@@ -1,10 +1,10 @@
 # FastEnhancer-students.AXERA
 
-**12 个 48 kHz 流式语音增强模型：3 个轻量降噪档 + 9 个降噪 / 去混响 / 说话人隔离 medium 档，C++ RTF 0.045–0.123，输出 mono WAV。**
+**12 个 48 kHz 流式语音增强模型：3 个轻量降噪档 + 9 个降噪 / 去混响 / 说话人隔离 medium 档，C++ RTF 0.045–0.107，输出 mono WAV。**
 
-![RTF](https://img.shields.io/badge/RTF-0.045--0.123%20cpp-brightgreen)
+![RTF](https://img.shields.io/badge/RTF-0.045--0.107%20cpp-brightgreen)
 ![Cos](https://img.shields.io/badge/cos%20vs%20FP32-0.9983--0.99995-blue)
-![Size](https://img.shields.io/badge/axmodel-138--903%20KB-green)
+![Size](https://img.shields.io/badge/axmodel-154--1029%20KB-green)
 ![NPU](https://img.shields.io/badge/NPU-AX650N-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -48,6 +48,8 @@ For those who are interested in model conversion, you can try to export axmodel 
 
 以 root 权限登录 AX650N 板卡设备。
 
+默认使用 NPU3（三核）模型；NPU1 版本位于 `models/npu1/`。
+
 已验证设备：AX650N DEMO Board
 
 <a id="tree"></a>
@@ -56,7 +58,7 @@ For those who are interested in model conversion, you can try to export axmodel 
 ```text
 fastenhancer-students.AXERA/
 ├── bin/fastenhancer_ax650       # C++ 推理
-├── models/                      # axmodel + config.json + models.conf + assets/
+├── models/                      # 默认 NPU3 axmodel + config + assets（npu1/ 为 NPU1）
 ├── python/fastenhancer_sdk/     # Python SDK（numpy + pyaxengine）
 ├── python/demo.py               # CLI 示例
 ├── cpp/                         # C++ 源码 + build_ax650.sh
@@ -85,7 +87,7 @@ pip install -r python/requirements.txt
 <a id="quickstart"></a>
 ## 快速开始
 
-- 输入：48 kHz mono WAV；输出：PCM16 WAV；模型默认 `tono9`。
+- 输入：48 kHz mono WAV；输出：PCM16 WAV；默认 NPU3 模型，模型名默认 `tono9`。
 - 步骤：
   1. **（可选）** `bash setup.sh`：只检查模型、二进制和依赖是否齐全，C++ 推理可跳过。
   2. **C++ 推理（推荐，无需 Python 环境）**：`bash run_ax650.sh <输入.wav> <输出.wav> [模型]`。
@@ -140,22 +142,22 @@ bash run_ax650.sh samples/input_white_10db.wav out_py.wav tono9 --python
 <a id="speed"></a>
 ## 推理速度
 
-测试音频 5.030 s（`t000_noise10.wav`），AX650N 实测；RTF（耗时 / 音频时长，<1 为快于实时）。
+测试音频 5.030 s（`t000_noise10.wav`），AX650N 实测；默认 NPU3（三核），同时列出 NPU1 对比。RTF（耗时 / 音频时长，<1 为快于实时）。
 
-| 模型 | 功能 / 特点 | 模型大小 | C++ RTF | C++ 每帧 | Python RTF |
-|---|---|---:|---:|---:|---:|
-| `tiny` | 轻量降噪，适合多路并发 | 138 KB | 0.0452 | 0.48 ms | 0.189 |
-| `base` | 均衡通用 | 277 KB | 0.0519 | 0.55 ms | 0.217 |
-| `small` | 强降噪，中等体积 | 370 KB | 0.0561 | 0.60 ms | 0.223 |
-| `tono9` | 默认推荐，降噪 + 去混响综合最佳 | 903 KB | 0.1222 | 0.81 ms | 0.428 |
-| `duo/i10` | 说话人隔离推荐，多人同时说话 | 903 KB | 0.1225 | 0.82 ms | 0.432 |
-| `duo/rb50` | 说话人隔离备选，偏 WER / 低底噪 | 903 KB | 0.1209 | 0.81 ms | 0.435 |
-| `duo/rc05` | 说话人隔离备选 | 903 KB | 0.1207 | 0.80 ms | 0.424 |
-| `sala75` | 低混响场景，保留干声 | 903 KB | 0.1212 | 0.81 ms | 0.427 |
-| `mix90` | 综合降噪 / 去混响 | 903 KB | 0.1194 | 0.80 ms | 0.427 |
-| `medium-speech-v9` | 最大保留语音，弱去混响 | 903 KB | 0.1209 | 0.81 ms | 0.422 |
-| `rts` | 强去混响 | 903 KB | 0.1209 | 0.81 ms | 0.438 |
-| `dry` | 强去混响 / 强干声抑制 | 903 KB | 0.1216 | 0.81 ms | 0.432 |
+| 模型 | 功能 / 特点 | 模型大小（NPU3 / NPU1） | C++ RTF（NPU3） | C++ 每帧（NPU3） | Python RTF（NPU3） | C++ RTF（NPU1） |
+|---|---|---:|---:|---:|---:|---:|
+| `tiny` | 轻量降噪，适合多路并发 | 154 / 138 KB | 0.0447 | 0.48 ms | 0.197 | 0.0452 |
+| `base` | 均衡通用 | 304 / 277 KB | 0.0513 | 0.55 ms | 0.220 | 0.0519 |
+| `small` | 强降噪，中等体积 | 415 / 370 KB | 0.0540 | 0.58 ms | 0.223 | 0.0561 |
+| `tono9` | 默认推荐，降噪 + 去混响综合最佳 | 1028 / 903 KB | 0.1040 | 0.69 ms | 0.444 | 0.1222 |
+| `duo/i10` | 说话人隔离推荐，多人同时说话 | 1028 / 903 KB | 0.1049 | 0.70 ms | 0.449 | 0.1225 |
+| `duo/rb50` | 说话人隔离备选，偏 WER / 低底噪 | 1028 / 903 KB | 0.1043 | 0.70 ms | 0.444 | 0.1209 |
+| `duo/rc05` | 说话人隔离备选 | 1028 / 903 KB | 0.1052 | 0.70 ms | 0.410 | 0.1207 |
+| `sala75` | 低混响场景，保留干声 | 1028 / 903 KB | 0.1053 | 0.70 ms | 0.417 | 0.1212 |
+| `mix90` | 综合降噪 / 去混响 | 1029 / 903 KB | 0.1056 | 0.70 ms | 0.412 | 0.1194 |
+| `medium-speech-v9` | 最大保留语音，弱去混响 | 1028 / 903 KB | 0.1070 | 0.71 ms | 0.412 | 0.1209 |
+| `rts` | 强去混响 | 1028 / 903 KB | 0.1053 | 0.70 ms | 0.413 | 0.1209 |
+| `dry` | 强去混响 / 强干声抑制 | 1029 / 903 KB | 0.1049 | 0.70 ms | 0.434 | 0.1216 |
 
 <a id="refs"></a>
 ## 参考

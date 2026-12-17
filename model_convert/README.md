@@ -19,7 +19,7 @@ wav frame + buf_in ──STFT/compress(CPU)──> comp_spec [1,512,1,2] ──N
   `dry` 模型使用干声+含噪混合（`t000_dry`、`t000_noise10`、`tts00_dry`），
   改善干声上的相对精度（t000_dry cos 0.9945 → 0.9983）。
 - `compile_all.py`：生成 Pulsar2 配置并编译。统一配置：
-  AX650 / NPU1，激活 **U16** / 权重 **S8** / 输出 **U16**，MinMax，SmoothQuant 开启，
+  AX650 / **NPU3（默认，`--npu NPU1` 可切换）**，激活 **U16** / 权重 **S8** / 输出 **U16**，MinMax，SmoothQuant 开启，
   `highest_mix_precision=false`，`compiler.check=0`（不做仿真，精度只在板端验证）。
 
 ## 复现
@@ -27,7 +27,7 @@ wav frame + buf_in ──STFT/compress(CPU)──> comp_spec [1,512,1,2] ──N
 ```bash
 export PULSAR2_HOME=$HOME/.cache/magnetar/pulsar2/8.0   # Pulsar2 8.0 独立包
 cd model_convert
-python3 compile_all.py                     # 编译全部 12 个模型 -> build/<slug>/compile/model.axmodel
+python3 compile_all.py                     # 默认 NPU3 编译全部 12 个模型 -> build/<slug>/compile/model.axmodel
 python3 compile_all.py tono9 duo/i10       # 只编译指定模型
 ```
 
@@ -35,11 +35,11 @@ python3 compile_all.py tono9 duo/i10       # 只编译指定模型
 
 ## 产物说明
 
-| 原模型 | 参数 | axmodel 大小 | core caches | hop / delay |
+| 原模型 | 参数 | axmodel 大小（NPU3 / NPU1） | core caches | hop / delay |
 |---|---:|---:|---|---|
-| tiny | 28,078 | 141 KB | 2 × [24,20] | 512 / 512 |
-| base | 101,078 | 284 KB | 3 × [36,36] | 512 / 512 |
-| small | 207,282 | 378 KB | 3 × [48,48] | 512 / 512 |
-| tono9 / duo/* / sala75 / mix90 / medium-speech-v9 / rts / dry | 516,147 | ~925 KB | 4 × [72,72] | 320 / 704 |
+| tiny | 28,078 | 154 / 138 KB | 2 × [24,20] | 512 / 512 |
+| base | 101,078 | 304 / 277 KB | 3 × [36,36] | 512 / 512 |
+| small | 207,282 | 415 / 370 KB | 3 × [48,48] | 512 / 512 |
+| tono9 / duo/* / sala75 / mix90 / medium-speech-v9 / rts / dry | 516,147 | ~1028 / ~903 KB | 4 × [72,72] | 320 / 704 |
 
 原图 `weights/duo/rc05.onnx` 同样按 medium 架构编译。

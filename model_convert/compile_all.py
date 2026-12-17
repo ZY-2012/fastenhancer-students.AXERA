@@ -1,4 +1,4 @@
-"""Compile core ONNX -> AXMODEL with Pulsar2 8.0 (AX650, NPU1).
+"""Compile core ONNX -> AXMODEL with Pulsar2 8.0 (AX650, NPU3 default).
 
 Configuration: activation U16 / weight S8 / output U16, MinMax, SmoothQuant on,
 highest_mix_precision=false, compiler.check=0 (no simulation; accuracy verified on board).
@@ -11,7 +11,7 @@ PULSAR2_HOME = os.environ.get("PULSAR2_HOME", os.path.expanduser("~/.cache/magne
 PULSAR2 = os.path.join(PULSAR2_HOME, "bin", "pulsar2")
 
 
-def write_config(name, target_hw="AX650", npu_mode="NPU1"):
+def write_config(name, target_hw="AX650", npu_mode="NPU3"):
     import onnx
     sp = slug(name)
     root = os.path.join(BUILD, sp)
@@ -67,7 +67,7 @@ def write_config(name, target_hw="AX650", npu_mode="NPU1"):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("models", nargs="*", default=MODELS)
-    ap.add_argument("--npu", default="NPU1")
+    ap.add_argument("--npu", default="NPU3")
     args = ap.parse_args()
     if not os.path.exists(PULSAR2):
         print(f"pulsar2 not found at {PULSAR2}; set PULSAR2_HOME", file=sys.stderr)

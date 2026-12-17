@@ -1,7 +1,7 @@
 # 精度报告（AX650N 板端 vs FP32 原始 ONNX）
 
 同一输入 WAV 上，板端量化 axmodel 输出与原版 FP32 ONNX 流式输出的对比；
-精度全部在真实板上测得（`compiler.check=0`，未做 Pulsar2 仿真）。
+精度全部在真实板上测得（`compiler.check=0`，未做 Pulsar2 仿真）。NPU3 与 NPU1 模型精度一致；默认部署 NPU3。
 
 ## 汇总（4 条 48 kHz 测试音频最差值）
 

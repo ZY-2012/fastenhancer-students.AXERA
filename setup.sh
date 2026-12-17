@@ -12,4 +12,4 @@ if python3 -c "import numpy" >/dev/null 2>&1; then echo "  ok  python numpy"; el
 if python3 -c "import axengine" >/dev/null 2>&1; then echo "  ok  python axengine"; else echo " WARN python axengine not importable (required for Python SDK only)"; fi
 [ "$ok" = "1" ] || { echo "package incomplete"; exit 1; }
 echo "OK: $ROOT"
-echo "Quick test (C++): bash run_ax650.sh samples/input_white_10db.wav out.wav tono9"
+echo "Quick test (C++, NPU3 default): bash run_ax650.sh samples/input_white_10db.wav out.wav tono9"
