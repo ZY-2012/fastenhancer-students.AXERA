@@ -21,6 +21,6 @@
 ```bash
 cd /root/huyuan/183_workspace/TTS_Train/Ehance_quant/fastenhancer-students.AXERA
 bash setup.sh
-bash run_ax650.sh samples/input_t000_noise10.wav out.wav tono9
-bash run_ax650.sh samples/input_t000_noise10.wav out_py.wav duo/i10 --python --bench 2
+bash run_ax650.sh samples/input_white_10db.wav out.wav tono9
+bash run_ax650.sh samples/input_white_10db.wav out_py.wav duo/i10 --python --bench 2
 ```
